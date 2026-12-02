@@ -1,0 +1,9 @@
+{
+  "project_id": "prj_28f8cedb60c8",
+  "name": "hello-world",
+  "description": "Pulled directly from GitHub repository octocat/hello-world.",
+  "language": "Python",
+  "github_repo": "https://github.com/octocat/hello-world",
+  "operating_mode": "autonomous",
+  "created_at": 1794495955112
+}

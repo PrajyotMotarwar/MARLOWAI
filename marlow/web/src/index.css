@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+:root {
+  --mc-bg: #18130f;
+  --mc-plank: #261f19;
+  --mc-plank-hi: #342b23;
+  --mc-wood-dark: #1d1712;
+  --mc-border: #5a4636;
+  --mc-border-light: #7c624d;
+  --mc-gold: #c9a227;
+  --mc-emerald: #449635;
+  --mc-diamond: #2fa3a0;
+  --mc-redstone: #c2413b;
+  --mc-parchment: #f4efe6;
+  --mc-muted: #b5a795;
+}
+
+/* Global Minecraft / AgentCraft Pixel Studio Aesthetic */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--mc-bg);
+  background-image:
+    linear-gradient(rgba(255, 240, 210, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 240, 210, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--mc-parchment);
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+h1, h2, h3, .font-mc {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Blocky Minecraft Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #14100d;
+  border-left: 1px solid #3c2f24;
+}
+::-webkit-scrollbar-thumb {
+  background: #5a4636;
+  border: 1px solid #8a6e55;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a227;
+}
+
+/* Crisp Minecraft Block Corners across all panels, cards & buttons */
+.mc-gui [class*="rounded-3xl"],
+.mc-gui [class*="rounded-2xl"],
+.mc-gui [class*="rounded-xl"],
+.mc-gui [class*="rounded-lg"],
+.mc-gui [class*="rounded-md"] {
+  border-radius: 2px !important;
+}
+
+/* Keep tiny LED status dots neat squares (Minecraft LED pixels) */
+.mc-gui .rounded-full {
+  border-radius: 2px !important;
+}
+
+/* Remap Slate SaaS backgrounds to Warm Walnut / Oak / Deepslate Minecraft Panels */
+.mc-gui .bg-slate-950,
+.mc-gui [class*="bg-slate-950/"],
+.mc-gui [class*="bg-[#0B0F19]"],
+.mc-gui [class*="bg-[#0B1020]"],
+.mc-gui [class*="bg-[#0F172A]"] {
+  background-color: #191410 !important;
+}
+
+.mc-gui [class*="bg-[#0D1322]"] {
+  background-color: #201914 !important;
+  border-color: #5a4636 !important;
+}
+
+.mc-gui .bg-slate-900,
+.mc-gui [class*="bg-slate-900/"],
+.mc-gui .glass-panel,
+.mc-gui .glass-card {
+  background-color: #261f19 !important;
+  backdrop-filter: none !important;
+  border: 2px solid #5a4636 !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 240, 210, 0.1),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
+    0 3px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.mc-gui .bg-slate-800,
+.mc-gui [class*="bg-slate-800/"] {
+  background-color: #332a22 !important;
+  border-color: #6b5441 !important;
+}
+
+.mc-gui .border-slate-800,
+.mc-gui [class*="border-slate-800/"],
+.mc-gui .border-slate-700,
+.mc-gui [class*="border-slate-700/"] {
+  border-color: #5a4636 !important;
+}
+
+/* Warm Parchment Text */
+.mc-gui .text-slate-100,
+.mc-gui .text-slate-200 {
+  color: #f4efe6 !important;
+}
+.mc-gui .text-slate-300 {
+  color: #dfd5c5 !important;
+}
+.mc-gui .text-slate-400,
+.mc-gui .text-slate-500 {
+  color: #a89984 !important;
+}
+
+/* Minecraft Bevelled Primary Buttons (Emerald / Diamond / Brass) */
+.mc-gui button {
+  transition: transform 60ms steps(2), filter 120ms ease;
+}
+.mc-gui button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mc-gui button[class*="bg-indigo-600"],
+.mc-gui a[class*="bg-indigo-600"],
+.mc-gui button[class*="from-indigo-600"],
+.mc-gui button[class*="bg-emerald-600"],
+.mc-gui a[class*="bg-emerald-600"] {
+  background: linear-gradient(180deg, #56ab44 0%, #3d822e 100%) !important;
+  border: 2px solid #1b3d13 !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(190, 255, 165, 0.45),
+    inset -2px -2px 0 rgba(18, 52, 12, 0.65),
+    0 3px 0 #132c0d !important;
+  color: #ffffff !important;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+.mc-gui button[class*="bg-indigo-600"]:hover,
+.mc-gui button[class*="from-indigo-600"]:hover,
+.mc-gui button[class*="bg-emerald-600"]:hover {
+  filter: brightness(1.1);
+}
+
+.mc-gui button[class*="bg-cyan-600"] {
+  background: linear-gradient(180deg, #35b5b2 0%, #227c79 100%) !important;
+  border: 2px solid #113e3d !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(175, 255, 252, 0.4),
+    inset -2px -2px 0 rgba(10, 40, 39, 0.65) !important;
+}
+
+.mc-gui button[class*="bg-amber-600"] {
+  background: linear-gradient(180deg, #d8b238 0%, #a47e18 100%) !important;
+  border: 2px solid #4d3a08 !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 240, 175, 0.45),
+    inset -2px -2px 0 rgba(55, 40, 4, 0.65) !important;
+  color: #1c1608 !important;
+}
+
+/* Active Tabs & Gold Selection Glow */
+.mc-gui [class*="border-indigo-500"],
+.mc-gui [class*="border-cyan-500"] {
+  border-color: #c9a227 !important;
+}
+.mc-gui [class*="bg-indigo-500/15"],
+.mc-gui [class*="bg-indigo-500/20"] {
+  background-color: rgba(201, 162, 39, 0.16) !important;
+}
+
+/* Minecraft Recessed Stone Inventory Slot Inputs */
+.mc-gui input:not([type="checkbox"]):not([type="radio"]),
+.mc-gui textarea,
+.mc-gui select {
+  background-color: #14100d !important;
+  border: 2px solid #5a4636 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 2px 2px 0 #090705 !important;
+  color: #f4efe6 !important;
+}
+.mc-gui input:focus,
+.mc-gui textarea:focus,
+.mc-gui select:focus {
+  border-color: #c9a227 !important;
+  outline: none !important;
+}
+
+/* Badge states (AgentCraft status palette) */
+.state-idle {
+  background: rgba(156, 148, 136, 0.2);
+  color: #d6cfc3;
+  border: 2px solid rgba(156, 148, 136, 0.45);
+}
+.state-thinking, .state-planning, .state-researching {
+  background: rgba(201, 162, 39, 0.2);
+  color: #f0cf65;
+  border: 2px solid rgba(201, 162, 39, 0.5);
+}
+.state-editing, .state-running, .state-working {
+  background: rgba(47, 163, 160, 0.2);
+  color: #5eead4;
+  border: 2px solid rgba(47, 163, 160, 0.55);
+}
+.state-testing, .state-reviewing {
+  background: rgba(217, 119, 87, 0.2);
+  color: #fdba74;
+  border: 2px solid rgba(217, 119, 87, 0.55);
+}
+.state-debugging {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+  border: 2px solid rgba(244, 63, 94, 0.55);
+}
+.state-waiting_user, .state-waiting_for_approval {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border: 2px solid rgba(245, 158, 11, 0.6);
+}
+.state-celebrating, .state-done, .state-completed {
+  background: rgba(68, 150, 53, 0.25);
+  color: #86efac;
+  border: 2px solid rgba(68, 150, 53, 0.6);
+}
+.state-blocked, .state-error, .state-failed {
+  background: rgba(194, 65, 59, 0.25);
+  color: #fca5a5;
+  border: 2px solid rgba(194, 65, 59, 0.65);
+}
+.state-paused {
+  background: rgba(100, 116, 139, 0.28);
+  color: #cbd5e1;
+  border: 2px solid rgba(148, 163, 184, 0.5);
+}
+
+/* Light Mode = AgentCraft Warm Parchment Paper GUI */
+.theme-light.mc-gui,
+.theme-light .bg-slate-950,
+.theme-light [class*="bg-slate-950/"] {
+  background-color: #e9e1d3 !important;
+  color: #1f1e1d !important;
+}
+.theme-light .bg-slate-900,
+.theme-light [class*="bg-slate-900/"],
+.theme-light .glass-panel,
+.theme-light .glass-card {
+  background-color: #f4efe6 !important;
+  border-color: #b9a88f !important;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #d5c8b3,
+    0 3px 0 #b9a88f !important;
+}
+.theme-light [class*="bg-[#0D1322]"] {
+  background-color: #dfd4c2 !important;
+  border-color: #b9a88f !important;
+}
+.theme-light .bg-slate-800,
+.theme-light [class*="bg-slate-800/"] {
+  background-color: #dfd4c2 !important;
+}
+.theme-light .text-white,
+.theme-light .text-slate-100,
+.theme-light .text-slate-200,
+.theme-light .text-slate-300 {
+  color: #1f1e1d !important;
+  text-shadow: none !important;
+}
+.theme-light .text-slate-400,
+.theme-light .text-slate-500 {
+  color: #655e55 !important;
+}
+.theme-light input:not([type="checkbox"]):not([type="radio"]),
+.theme-light textarea,
+.theme-light select {
+  background-color: #ffffff !important;
+  border-color: #b9a88f !important;
+  box-shadow: inset 2px 2px 0 #dfd4c2 !important;
+  color: #1f1e1d !important;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

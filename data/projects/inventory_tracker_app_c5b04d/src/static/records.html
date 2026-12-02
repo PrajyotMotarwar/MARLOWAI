@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Tracker App – InventoryItems Management</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style id="marlow-theme">
+/* Inventory Tracker App Tailored Design System (DYNAMIC) */
+:root {
+    --primary: #6366F1;
+    --primary-hover: #4F46E5;
+    --primary-light: rgba(99, 102, 241, 0.12);
+    --accent: #06B6D4;
+    --bg: #0F172A;
+    --card: #1E293B;
+    --border: #334155;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --emerald: #10B981;
+    --rose: #EF4444;
+    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+aside {
+    width: 250px;
+    background: #090D16;
+    border-right: 1px solid var(--border);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.brand-logo {
+    width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
+}
+.brand-text h1 { font-size: 15px; font-weight: 800; color: var(--text); }
+.brand-text p { font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+
+nav { display: flex; flex-direction: column; gap: 6px; }
+.nav-link {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px;
+    color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s;
+}
+.nav-link:hover { background: var(--primary-light); color: var(--text); }
+.nav-link.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+
+.nav-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.page-indicator {
+    margin-top: auto; padding: 10px 12px; border-radius: 8px; background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25); color: var(--accent); font-size: 11px; text-align: center; font-weight: 600;
+}
+
+main { flex: 1; padding: 32px 40px; overflow-y: auto; max-width: 1400px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+.header-title h2 { font-size: 24px; font-weight: 800; color: var(--text); }
+.header-title p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.kpi-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.kpi-val { font-size: 24px; font-weight: 800; color: var(--text); }
+
+.table-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+td { padding: 14px 12px; border-bottom: 1px solid var(--border); }
+
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.badge-active { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+.badge-pending { background: rgba(249, 115, 22, 0.15); color: #F97316; }
+
+    </style>
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">I</div>
+            <div class="brand-text">
+                <h1>Inventory Tracker App</h1>
+                <p>Dynamic Suite</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link"><span>📊</span> <span>Dashboard</span></a>
+            <a href="records.html" class="nav-link active"><span>📑</span> <span>InventoryItems</span></a>
+            <a href="analytics.html" class="nav-link"><span>📈</span> <span>Analytics</span></a>
+            <a href="settings.html" class="nav-link"><span>⚙️</span> <span>Settings</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Multi-Page Platform<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: records.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>InventoryItems Ledger &amp; Management</h2>
+                <p>Search, filter, inspect and create new inventoryitem records</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="alert('Record creation modal ready!')">+ Add New InventoryItem</button>
+            </div>
+        </header>
+
+        <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+            <input placeholder="Search records..." style="padding:10px 14px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text); flex:1; min-width:240px;" />
+            <button class="btn btn-outline">Filter Category</button>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Item Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Allocated Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>REC-001</td><td>Priority Alpha Deployment</td><td>Core Operations</td><td><span class="badge badge-active">Active</span></td><td style="font-weight:700;">450.0</td></tr>
+                    <tr><td>REC-002</td><td>System Integration Protocol</td><td>Architecture</td><td><span class="badge badge-active">Completed</span></td><td style="font-weight:700;">320.0</td></tr>
+                    <tr><td>REC-003</td><td>Performance Optimization Pass</td><td>Engineering</td><td><span class="badge badge-pending">Pending</span></td><td style="font-weight:700;">180.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce Website – Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style id="marlow-theme">
+/* Modern E-Commerce Responsive Design System */
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-light: rgba(79, 70, 229, 0.12);
+    --accent: #06B6D4;
+    --bg: #0F172A;
+    --card: #1E293B;
+    --border: #334155;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --emerald: #10B981;
+    --rose: #F43F5E;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+aside {
+    width: 250px;
+    background: #0B1120;
+    border-right: 1px solid var(--border);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.brand-logo {
+    width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+.brand-text h1 { font-size: 15px; font-weight: 800; color: #fff; }
+.brand-text p { font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+
+nav { display: flex; flex-direction: column; gap: 6px; }
+.nav-link {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px;
+    color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s;
+}
+.nav-link:hover { background: var(--primary-light); color: #fff; }
+.nav-link.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35); }
+
+.nav-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.page-indicator {
+    margin-top: auto; padding: 10px 12px; border-radius: 8px; background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent); font-size: 11px; text-align: center; font-weight: 600;
+}
+
+main { flex: 1; padding: 32px 40px; overflow-y: auto; max-width: 1400px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+.header-title h2 { font-size: 24px; font-weight: 800; color: #fff; }
+.header-title p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/* Buttons & Controls */
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.kpi-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.kpi-val { font-size: 24px; font-weight: 800; color: #fff; }
+
+/* Product Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin-top: 20px; }
+.product-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-color: var(--primary); }
+.product-img { width: 100%; height: 180px; object-fit: cover; background: #000; }
+.product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.product-cat { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+.product-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.product-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; flex: 1; margin-bottom: 14px; }
+.product-footer { display: flex; justify-content: space-between; align-items: center; }
+.product-price { font-size: 18px; font-weight: 800; color: #fff; }
+
+/* Cart and Tables */
+.table-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+td { padding: 14px 12px; border-bottom: 1px solid rgba(51, 65, 85, 0.4); }
+
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.badge-shipped { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
+.badge-delivered { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+.badge-pending { background: rgba(244, 63, 94, 0.15); color: var(--rose); }
+
+/* Modal */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 999;
+}
+.modal-overlay.active { display: flex; }
+.modal { background: #1E293B; border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 480px; max-width: 90vw; }
+
+    </style>
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-text">
+                <h1>E-commerce Website</h1>
+                <p>Digital Retail Suite</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link" title="Home & Featured Drops"><span>🛍️</span> <span>Storefront</span></a>
+            <a href="products.html" class="nav-link" title="All Products & Filters"><span>📦</span> <span>Catalog</span></a>
+            <a href="cart.html" class="nav-link active" title="Shopping Cart & Checkout"><span>🛒</span> <span>Cart</span></a>
+            <a href="orders.html" class="nav-link" title="Order Tracking & History"><span>🚚</span> <span>Orders</span></a>
+            <a href="admin.html" class="nav-link" title="Stock & Product Admin"><span>📊</span> <span>Inventory</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Multi-Page Store<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: cart.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Shopping Cart & Checkout</h2>
+                <p>Review items, adjust quantities, and complete your order</p>
+            </div>
+            <div>
+                <a href="products.html" class="btn btn-outline">&larr; Continue Shopping</a>
+            </div>
+        </header>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody"></tbody>
+            </table>
+            <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:18px;">
+                <div style="font-size:18px; font-weight:800;">
+                    Total: <span id="cartTotalSum" style="color:var(--emerald);">$0.00</span>
+                </div>
+                <button class="btn btn-primary" onclick="openCheckoutModal()">Proceed to Checkout &rarr;</button>
+            </div>
+        </div>
+
+        <div id="checkoutModal" class="modal-overlay">
+            <div class="modal">
+                <h3 style="margin-bottom:16px;">Complete Your Order</h3>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div><label style="display:block; font-size:12px; margin-bottom:4px;">Full Name</label><input id="custName" value="Alex Morgan" style="width:100%; padding:8px 12px; border-radius:8px; background:#0F172A; border:1px solid var(--border); color:#fff;" /></div>
+                    <div><label style="display:block; font-size:12px; margin-bottom:4px;">Email</label><input id="custEmail" value="alex@example.com" style="width:100%; padding:8px 12px; border-radius:8px; background:#0F172A; border:1px solid var(--border); color:#fff;" /></div>
+                    <div><label style="display:block; font-size:12px; margin-bottom:4px;">Shipping Address</label><input id="custAddress" value="123 Tech Way, Austin TX" style="width:100%; padding:8px 12px; border-radius:8px; background:#0F172A; border:1px solid var(--border); color:#fff;" /></div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button class="btn btn-outline" style="flex:1;" onclick="document.getElementById('checkoutModal').classList.remove('active')">Cancel</button>
+                        <button class="btn btn-primary" style="flex:1;" onclick="completeCheckout()">Pay &amp; Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="store.js"></script>
+    <script>
+        function renderCartTable() {
+            const tbody = document.getElementById('cartTableBody');
+            const totalEl = document.getElementById('cartTotalSum');
+            if (window.store.cart.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:30px; color:var(--text-muted);">Your cart is empty. <a href="products.html" style="color:var(--accent);">Browse products &rarr;</a></td></tr>';
+                totalEl.innerText = '$0.00';
+                return;
+            }
+            tbody.innerHTML = window.store.cart.map(i => `
+                <tr>
+                    <td><strong>${i.name}</strong></td>
+                    <td>$${i.price.toFixed(2)}</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding:2px 8px;" onclick="window.store.updateQty(${i.id}, -1)">-</button>
+                        <span style="margin:0 8px; font-weight:700;">${i.qty}</span>
+                        <button class="btn btn-outline" style="padding:2px 8px;" onclick="window.store.updateQty(${i.id}, 1)">+</button>
+                    </td>
+                    <td style="font-weight:700; color:var(--emerald);">$${(i.price * i.qty).toFixed(2)}</td>
+                    <td><button class="btn btn-outline" style="color:var(--rose); padding:4px 8px;" onclick="window.store.removeFromCart(${i.id})">Remove</button></td>
+                </tr>
+            `).join('');
+            totalEl.innerText = '$' + window.store.getCartTotal().toFixed(2);
+        }
+        function openCheckoutModal() {
+            if (window.store.cart.length === 0) return alert('Your cart is empty!');
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+        function completeCheckout() {
+            const name = document.getElementById('custName').value;
+            const email = document.getElementById('custEmail').value;
+            const address = document.getElementById('custAddress').value;
+            const total = window.store.getCartTotal();
+            const orderId = 'ORD-' + Math.floor(10000 + Math.random() * 90000);
+            
+            // Save to orders in localStorage
+            const orders = JSON.parse(localStorage.getItem('marlow_ecom_orders') || '[]');
+            orders.unshift({ id: orderId, name, email, address, total, date: new Date().toISOString().split('T')[0], status: 'Processing' });
+            localStorage.setItem('marlow_ecom_orders', JSON.stringify(orders));
+
+            window.store.cart = [];
+            window.store.saveCart();
+            document.getElementById('checkoutModal').classList.remove('active');
+            alert(`🎉 Order ${orderId} placed successfully! Check the Orders tab to track status.`);
+            window.location.href = 'orders.html';
+        }
+        renderCartTable();
+    </script>
+
+    <script id="marlow-store">
+// Client-Side Store and Cart Controller
+const STORAGE_CART_KEY = "marlow_ecom_cart";
+
+class StoreController {
+    constructor() {
+        this.cart = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "[]");
+        this.updateBadge();
+    }
+
+    saveCart() {
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(this.cart));
+        this.updateBadge();
+    }
+
+    addToCart(product) {
+        const existing = this.cart.find(i => i.id === product.id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            this.cart.push({ ...product, qty: 1 });
+        }
+        this.saveCart();
+        alert(`Added "${product.name}" to cart!`);
+    }
+
+    removeFromCart(id) {
+        this.cart = this.cart.filter(i => i.id !== id);
+        this.saveCart();
+        if (typeof renderCartTable === 'function') renderCartTable();
+    }
+
+    updateQty(id, delta) {
+        const item = this.cart.find(i => i.id === id);
+        if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) {
+                this.removeFromCart(id);
+                return;
+            }
+        }
+        this.saveCart();
+        if (typeof renderCartTable === 'function') renderCartTable();
+    }
+
+    getCartTotal() {
+        return this.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    }
+
+    updateBadge() {
+        const badge = document.getElementById("cartCountBadge");
+        if (badge) {
+            const count = this.cart.reduce((s, i) => s + i.qty, 0);
+            badge.innerText = count;
+            badge.style.display = count > 0 ? "inline-block" : "none";
+        }
+    }
+}
+
+window.store = new StoreController();
+
+    </script>
+</body>
+</html>

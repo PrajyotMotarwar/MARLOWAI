@@ -1,0 +1,580 @@
+=== PAGE 1 ===
+2  
+GUIDELINES FOR B. TECH PROJECT 
+REPORT PREPARATION 
+ 
+This document is intended to provide a set of specific and uniform guidelines to the 
+B. Tech Computer Engineering students in the preparation of the Project stage 2 
+report. The content of the report, which is submitted to the Department in partial 
+fulfillment for the award of the degree of Bachelor of Technology, is very much 
+important. It is also imperative that the report, to be acceptable by the Department, 
+should essentially meet a uniform format emphasizing readability and concordance 
+with ethical standards. 
+
+=== PAGE 2 ===
+3  
+REPORT LAYOUT 
+ 
+The report has to be organised in the following order. 
+1. Cover Page 
+2. Inside Title Page 
+3. Certificate signed by the Supervisor(s) (in the stipulated format) 
+4. Declaration signed by the Candidate (in the stipulated format) 
+5. Acknowledgements 
+6. Abstract 
+7. Table of Contents 
+8. List of Figures 
+9. List of Tables 
+10. Abbreviations/ Notations/ Nomenclature (if any) 
+11. Text of the Report 
+Chapter 1 
+Chapter 2 
+….. 
+….. 
+12. References 
+13. Appendices (if any) 
+14. Non-paper materials (if any) 
+ 
+ 
+The formats to be followed for various headings are as follows 
+1. COVER PAGE: See sample sheet 1. The content, relative font size 
+and locations of various items in the page should match with those given 
+in sample sheet 1. 
+2. INSIDE TITLE PAGE: Same as that of cover page. 
+
+=== PAGE 3 ===
+4  
+3. CERTIFICATE: See sample sheet 2. The content, relative font size 
+and locations of various items in the page should match with those given 
+in sample sheet 2. 
+4. DECLARATION: See sample sheet 3. The content, relative font size 
+and locations of various items in the page should match with those given 
+in sample sheet 3. 
+5. ACKNOWLEDGEMENTS: See sample sheet 4. Should not exceed 
+two pages. 
+6. ABSTRACT: See sample sheet 5. 
+7. TABLE OF CONTENTS: See sample sheet 6. 
+8. LIST OF FIGURES: See sample sheet 7. 
+9. LIST OF TABLES: See sample sheet 8 
+10. ABBREVIATIONS/ NOTATIONS/ NOMENCLATURE: 
+See sample sheet 9. 
+11. CHAPTERS: The chapters may have Introduction including literatures 
+referred, Materials, Methods used, Results, Discussions and Conclusions. 
+See sample sheet 10. 
+12. REFERENCES: To be provided immediately after the last chapter. 
+See sample sheet 11. 
+13. APPENDICES: See sample sheet 12. 
+
+=== PAGE 4 ===
+5  
+GENERAL GUIDELINES 
+ 
+ 
+2.1. Report Size 
+The report should not exceed more that 100 pages including references 
+and appendices. 
+ 
+2.2. Margins 
+A margin of 35 mm is to be provided on left and right sides, whereas top 
+and bottom margins should be 30 mm. No print matter should appear in the 
+margin except the page numbers. All page numbers should be centered inside the 
+bottom margin, 20mm from the bottom edge of the paper. 
+ 
+2.3. Font 
+Times New Roman (TNR) 12 point font has to be used throughout the 
+running text. The captions for tables and figures should have font size of 11 and 
+foot notes should be set at font size 10. Font sizes for various levels of headings 
+are given in section 2.7. 
+ 
+2.4. Line Spacing 
+The line spacing in the main text should be 1.5. Single line spacing 
+should be given for quotations, abstract, figure captions, table captions, figure 
+legends, footnotes, and references. The equations, tables, figures, and quotations 
+should be set off from the main text both before and after with spacing of 1.5. 
+Two consecutive paragraphs should be separated by triple line spacing. 
+ 
+2.5. Headings 
+Following format has to be followed in heading of chapters and sections. 
+
+=== PAGE 5 ===
+6  
+ 
+TITLE PAGE-CENTERED TNR 17-POINT BOLD ALL 
+CAPS 
+ 
+3.1. Section Heading 
+Left aligned with number, TNR 17 points, bold and leading caps 
+ 
+ 
+3.1.1. Second level section heading 
+Left aligned with number, TNR 14 points, bold and sentence case. 
+ 
+ 
+3.1.1.1. Third level section heading 
+Left aligned with number, TNR 12 points, bold and sentence case. 
+ 
+ 
+Fourth-level section heading 
+Numbered subsections beyond third level are not recommended. However, 
+fourth-level subsection headings may be included without numbering, TNR 12-point 
+font, left aligned and italicized. 
+
+=== PAGE 6 ===
+7  
+Running text should be set in 12-point TNR and fully justified. First line of paragraph 
+should have indentation of 15 mm. 
+ 
+2.6. Table / Figure/equation Format 
+Tables, figures and equations shall be numbered chapter-wise. For 
+example, second figure in Chapter 3 will be numbered Figure 3.2. The figure can 
+be cited in the text as Fig. 3.2 or Figure 3.2, however consistent citation format 
+should be followed throughout the thesis. Tables shall be numbered similarly 
+(Table 2 in Chapter 3 will be numbered Table 3.2) and shall be cited in the text as 
+Table 3.2. Figure caption shall be located below the figure. Table number and 
+caption shall be located above the table. Equations are aligned to the centre of the 
+page with equation number in the text has to be given at the end of the line within 
+brackets as given below. 
+∞ 
+𝑓(𝑥) = 𝑎0 + ∑ (𝑎𝑛 cos 
+𝑛=1 
+𝑛𝜋𝑥 
+𝐿 + 𝑏𝑛 sin 
+𝑛𝜋𝑥 ) 
+𝐿 (eq. 2.1) 
+
+=== PAGE 7 ===
+8  
+2.7. Page Numbering 
+Page numbers for the prefacing materials (Inside title page, dedication, 
+certificate, declaration, acknowledgements, abstract, table of contents, etc.) of the 
+thesis shall be in small Roman numerals and should be centered at the bottom of 
+the pages. The numbering of the prefacing material starts from the Inside Title 
+Page. However, the number is not printed on the Inside Title Page. Each new item 
+of the prefacing materials listed above should start on a fresh paper on right page. 
+If the content of the prefacing material exceeds one page, it has to be printed on 
+both sides of the paper by starting from the right side page. For example, if the 
+item „Table of Contents‟ extends for 5 pages, it should be printed in fresh paper 
+on right side page with second page of the „Table of Contents‟ on the back of the 
+paper and then continued. The page numbers of the prefacing material will be 
+printed in small Roman numerals continuously counting blank pages also. 
+However, the numbers are not printed on the blank pages. 
+The body of the thesis starting from Chapter 1 should be paginated in 
+Arabic numerals and should be centered at the bottom of the pages. The 
+pagination should start with the first page of Chapter 1 and should continue 
+throughout rest of the thesis. Each side of a sheet of paper should be counted as a 
+separate page, even if the back side of a sheet of paper is blank. The odd- 
+numbered pages are always on the right and even-numbered pages are always on 
+
+=== PAGE 8 ===
+9  
+the left. If the end of a chapter is in odd page (right side page) the next chapter should 
+start on odd page i.e., on a fresh paper, and should be numbered as oddonly by 
+counting the blank even page also. However, the page number is not printed on the 
+blank pages. 
+ 
+ 
+ 
+ 
+2.8. Electronic Copy 
+An electronic version of the report should be submitted to the Project 
+Guide. The file name should contain student group-id_Title of the project. 
+
+=== PAGE 9 ===
+ 
+Sample sheet 1 
+ 
+ 
+ 
+TITLE OF THE PROJECT REPORT TO BE 
+SUBMITTED BY THE CANDIDATE 
+A Report submitted 
+in partial fulfillment for the Degree of 
+ 
+B. Tech 
+In 
+Computer Engineering 
+ 
+by 
+NAME OF THE CANDIDATE(S) 
+pursued in 
+Department of  Computer Engineering 
+Vishwakarma University 
+ 
+To 
+ 
+ 
+ 
+VISHWAKARMA UNIVERSITY 
+PUNE 
+MONTH, YEAR 
+
+
+=== PAGE 10 ===
+iii  
+Sample sheet 2 
+ 
+ 
+ 
+CERTIFICATE 
+ 
+ 
+ 
+This is to certify that the project report entitled <Title of the project> 
+submitted by <Name of the candidate> to the Department of Computer 
+Engineering, Science Technology, Pune, in partial fulfillment for the award 
+of the degree of B. Tech in Computer Engineering is a bona fide record 
+of project work carried out by him/her under my/our supervision. The 
+contents of this report, in full or in parts, have not been submitted to any 
+other Institution or University for the award of any degree or diploma. 
+ 
+ 
+ 
+<Signature>  
+ 
+ 
+<Name of the supervisor>   
+Department of <Name of the department/Centre>  
+ 
+ 
+ 
+ 
+ 
+ 
+Pune Counter signature of HOD with seal 
+<Month, year> 
+
+=== PAGE 11 ===
+v  
+Sample sheet 3 
+ 
+ 
+ 
+DECLARATION 
+ 
+ 
+ 
+I declare that this project report titled <Title of the report> submitted in 
+partial fulfillment of the degree of B. Tech in Computer Engineering is a 
+record of original work carried out by me under the supervision of 
+<Name(s) of the Supervisor(s)>, and has not formed the basis for the 
+award of any other degree or diploma, in this or any other Institution or 
+University. In keeping with the ethical practice in reporting scientific 
+information, due acknowledgements have been made wherever the findings 
+of others have been cited. 
+ 
+ 
+ 
+<Signatures> 
+ 
+<Name of the candidates> 
+<Student SRN number> 
+<Student PRN number> 
+ 
+Pune 
+ 
+<Date> 
+
+=== PAGE 12 ===
+vii  
+Sample sheet 4 
+ 
+ 
+ 
+ACKNOWLEDGMENTS 
+All acknowledgements to be included here. Please restrict to two pages. 
+The name of the candidate shall appear at the end, without signature. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+<Name of the Candidates> 
+
+=== PAGE 13 ===
+ix  
+Sample sheet 5 
+ 
+ 
+ABSTRACT 
+ 
+Abstract of the report to be given here. Please restrict to a maximum of 
+300 words. NOTE: The abstract should not have any citations, or abbreviations, 
+nor should it be divided into sections. It can be divided into adequate number of 
+paragraphs as the author wishes. It is advisable to avoid any equations in the 
+Abstract. Figures and tables are to be avoided. 
+Note that all paragraphs in the Abstract start with an indent of 15 mm, and 
+there is no extra spacing between two successive paragraphs. The text should be 
+Times New Roman font size 12, single spaced. 
+
+=== PAGE 14 ===
+xii  
+Sample sheet 6 
+ 
+ 
+TABLE OF CONTENTS 
+ 
+ 
+DESCRIPTION PAGE NUMBER 
+ 
+CERTIFICATE iii 
+DECLARATION v 
+ACKNOWLEDGEMENTS vii 
+ABSTRACT ix 
+LIST OF FIGURES xiii 
+LIST OF TABLES xv 
+ABBREVIATIONS/ NOTATIONS/ NOMENCLATURE xvii 
+1. TITLE OF CHAPTER 1 1 
+1.1 Section heading name 1 
+1.2 Section heading name 1 
+1.2.1 Second level section heading 3 
+1.3 Section heading name 4 
+1.4 Section heading name 5 
+1.4.1 Second level section heading 8 
+1.4.2 Second level section heading 11 
+1.4.2.1 Third level section heading 20 
+2. TITLE OF CHAPTER 2 23 
+2.1 Section heading name 23 
+2.2 Section heading name 24 
+2.2.1 Second level section heading 25 
+2.3 Section heading name 26 
+2.4 Section heading name 28 
+2.4.1 Second level section heading 30 
+2.4.2 Second level section heading 35 
+ 
+ 
+1. TITLE OF CHAPTER 3 41 
+
+=== PAGE 15 ===
+xii  
+1.1 Section heading name 41 
+Sample sheet 6 
+1.2 Section heading name 44 
+1.3 Section heading name 50 
+1.4 Section heading name 52 
+1.4.1 Second level section heading 59 
+1.4.2 Second level section heading 65 
+1.4.2.1 Third level section heading 70 
+2. TITLE OF CHAPTER 4 75 
+2.1 Section heading name 75 
+2.2 Section heading name 79 
+2.2.1 Second level section heading 89 
+2.3 Section heading name 93 
+2.4 Section heading name 101 
+2.4.1 Second level section heading 126 
+2.4.2 Second level section heading 150 
+2.4.2.1 Third level section heading 190 
+3. TITLE OF CHAPTER 5 207 
+3.1 Section heading name 211 
+3.2 Section heading name 290 
+3.3 Section heading name 311 
+3.3.1 Second level section heading 329 
+3.3.2 Second level section heading 330 
+3.3.2.1 Third level section heading 340 
+REFERENCES 349 
+Appendix 1 Title of the appendix 1 361 
+Appendix 2 Title of the appendix 2 369 
+
+=== PAGE 16 ===
+xiii  
+  Sample sheet 7 
+ 
+LIST OF FIGURES 
+ 
+ 
+FIGURE 
+ 
+TITLE 
+ 
+PAGE NUMBER 
+1.1. Schematic diagram showing the 
+proposed mechanism 
+5 
+1.2. Next figure alpha 9 
+2.1. Next figure beta 35 
+2.2. Next figure gamma 39 
+3.1. Next figure alpha, alpha 46 
+4.1. Plot of concentration vs time 120 
+5.1. Next figure beta, beta 310 
+
+=== PAGE 17 ===
+xv  
+  Sample sheet 8 
+ 
+LIST OF TABLES 
+ 
+ 
+TABLE 
+ 
+TITLE 
+ 
+PAGE NUMBER 
+1.1. Percentage composition of 
+fuel components 
+11 
+1.2. Name of Table delta 12 
+2.1. Name of Table gradient 35 
+4.2. Name of Table alpha 100 
+5.1. Kinetic parameters calculated for the system 310 
+
+=== PAGE 18 ===
+ 
+ 
+
+=== PAGE 19 ===
+ 
+Sample sheet 9 
+ 
+ 
+ 
+ABBREVIATIONS/ NOTATIONS/ NOMENCLATURE 
+ 
+Utmost care should be taken by the project student while using technical abbreviations, 
+notations and nomenclature. 
+ 
+The abbreviations should be listed in alphabetical order as shown below. 
+ 
+ 
+AFM Atomic Force Microscopy 
+ 
+BBB Blood Brain Barrier 
+ 
+CNT Carbon Nanotube 
+
+=== PAGE 20 ===
+1  
+Sample sheet 10 
+ 
+ 
+CHAPTER 1 
+INTRODUCTION 
+ 
+1.1. Green house gases 
+The green houses gases are receiving so much of attention these days from the 
+scientific community. The careful management of these gases is a serious research 
+problem. Recently, Attanas and Monica (2012) reported the hazards associated with the 
+mismanagement of these gases. Table 1.1 lists the percentage distribution of the gases. 
+The studies related to the management of these systems need to follow a unified 
+approach as suggested by earlier workers (Ram et al., 2005a; Ram et al., 2005b). 
+However reports from Gurudeep and Mahin (2009) indicate the permissible level of 
+green house gases1. 
+ 
+Table 1.1 Title of the table (Times New Roman 11) 
+ 
+Aa Bb C D 
+    
+    
+    
+a A is admonishment coefficient of total population (Times New Roman 10) 
+b B is Bombardment coefficient of the mean population (Times New Roman 10) 
+ 
+ 
+ 
+1.1.1 Motivation of the study 
+Alarming rate of climate change, sea level rise and other natural disasters are to 
+be managed efficiently. Assessment and management of green house gases thus 
+become very much essential.. 
+ 
+ 
+ 
+1 Adapted from Monika and Ram, 2008 (Times New Roman 10) 
+
+=== PAGE 21 ===
+2  
+Sample sheet 11 
+ 
+ 
+ 
+The satellite image as given in Figure 1.1 shows the area from where 
+samples are collected. 
+ 
+Figure 1.1 Title of the figure (Times New Roman 11) 
+
+=== PAGE 22 ===
+ 
+Sample sheet 12 
+ 
+ 
+ 
+REFERENCES 
+1. Attanas, D.B. and Monica, H.G. (2012). Effects of green house gases, In Proc. 
+IOOC-ECOC, pp. 557-998. 
+ 
+2. Gurudeep, P.R. and Mahin, P. (2009). Risk sensitive estimation model II. 
+IEEE Transactions on Automatic Control, 43 (15): 355 - 363. 
+ 
+3. Prakas, K. (2011). Feedback and optimal sensitivity: Model reference 
+transformations, multiplicative seminorms, and approximate inverses. IEEE 
+Transactions on Automatic Control, 26(2): 301–320 
+ 
+4. Ram, R., Krishna, S. and Peter, K. (2005a). Risk sensitive estimation and a 
+differential game. IEEE Transactions on Automatic Control, 39(9): 1914– 
+1918. 
+ 
+5. Ram, R., Krishna, S and Peter, K. (2005b). Differential rectification using 
+control points. IEEE Transactions on Geoscience and Remote sensing, 55: 914 
+– 918. 
+6. Singh, K. and Robin, R. (2008). A linear- quadratic game approach to estimation  
+and smoothing. In American Control Conference, New York. June 20 – 25,  
+2008, pp. 2818–2 
+
+=== PAGE 23 ===
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

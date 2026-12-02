@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System – Academic Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">E</div>
+            <div class="brand-text">
+                <h1>Student Management System</h1>
+                <p>University Portal</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link active" title="Academic Overview"><span>🎓</span> <span>Dashboard</span></a>
+            <a href="students.html" class="nav-link" title="Student Directory & Enrollment"><span>👥</span> <span>Students</span></a>
+            <a href="courses.html" class="nav-link" title="Course Catalog & Faculty"><span>📚</span> <span>Courses</span></a>
+            <a href="attendance.html" class="nav-link" title="Daily Attendance Tracker"><span>📅</span> <span>Attendance</span></a>
+            <a href="grades.html" class="nav-link" title="Transcripts & GPA Analytics"><span>📝</span> <span>Grades</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Academic Suite<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: index.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Dean's Academic Overview &amp; Analytics</h2>
+                <p>Real-time telemetry across enrollment, student performance, and lecture attendance</p>
+            </div>
+            <div>
+                <a href="students.html" class="btn btn-primary">+ Register Student</a>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Students</div>
+                <div class="kpi-val" id="kpiTotalStudents">5</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average Cumulative GPA</div>
+                <div class="kpi-val" style="color:var(--primary);">3.73 / 4.0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Lecture Attendance</div>
+                <div class="kpi-val" style="color:var(--emerald);">93.3%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Accredited Departments</div>
+                <div class="kpi-val">4</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3 style="font-size:16px; margin-bottom:14px;">Recent Academic Honors &amp; Top Scorers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>GPA</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="topStudentsBody"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        function renderDashboard() {
+            const tbody = document.getElementById('topStudentsBody');
+            tbody.innerHTML = window.portal.students.map(s => `
+                <tr>
+                    <td style="font-family:monospace; font-weight:700;">${s.roll}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td><span class="badge badge-cs">${s.dept}</span></td>
+                    <td>Sem ${s.sem}</td>
+                    <td style="font-weight:700; color:var(--primary);">${s.gpa.toFixed(2)}</td>
+                    <td style="color:var(--emerald); font-weight:600;">${s.att}%</td>
+                </tr>
+            `).join('');
+            document.getElementById('kpiTotalStudents').innerText = window.portal.students.length;
+        }
+        renderDashboard();
+    </script>
+</body>
+</html>

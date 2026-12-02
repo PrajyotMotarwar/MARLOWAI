@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_b28b8f9ca9c2",
+  "name": "ShopCraft Store",
+  "description": "E-commerce storefront with cart and login.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "balanced",
+  "created_at": 1794317087801
+}

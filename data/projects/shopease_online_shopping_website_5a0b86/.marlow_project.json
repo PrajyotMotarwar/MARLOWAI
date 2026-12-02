@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_8d7fad5a0b86",
+  "name": "ShopEase \u2013 Online Shopping Website",
+  "description": "Build a modern and user-friendly online shopping website where customers can easily browse and buy products.\n\nThe website should have the following features:\n\n1. **Home Page:** Attractive homepage with banners, featured products, offers, and special deals.\n2. **Product Categories:** Separate categories for clothing, electronics, shoes, accessories, and home products.\n3. **Product Page:** Show product images, names, prices, descriptions, ratings, and customer reviews.\n4. **Search and Filter:** Allow users to search for products and filter them by price, category, brand, and ratings.\n5. **Shopping Cart:** Users can add products to their cart, remove products, and update quantities.\n6. **User Login and Signup:** Allow customers to create accounts and log in securely.\n7. **Wishlist:** Allow customers to save their favourite products.\n8. **Checkout:** Provide a simple checkout process with delivery address and order summary.\n9. **Payment Options:** Include Cash on Delivery and online payment options.\n10. **My Orders:** Customers can view their previous orders and track current orders.\n11. **Admin Dashboard:** Admin can add, edit, and delete products, manage orders, and view customers.\n12. **Responsive Design:** The website should work smoothly on mobile phones, tablets, and computers.\n\nUse a modern design with attractive colours, clean layouts, smooth animations, and easy navigation. Make all buttons and features functional.\n\nCreate a complete shopping website with multiple pages and a professional user interface.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/PrajyotMotarwar",
+  "operating_mode": "autonomous",
+  "created_at": 1795424772527
+}

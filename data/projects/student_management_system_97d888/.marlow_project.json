@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_777c1697d888",
+  "name": "Student Management System",
+  "description": "Build a complete student registration and attendance management platform.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "supervised",
+  "created_at": 1794817781771
+}

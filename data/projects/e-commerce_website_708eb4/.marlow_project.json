@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_ea72f5708eb4",
+  "name": "E-commerce Website",
+  "description": "Build a modern e-commerce website with authentication, product management, shopping cart, and payment integration.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "balanced",
+  "created_at": 1794317033798
+}

@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_673405ae2588",
+  "name": "E-commerce Website",
+  "description": "Modern store with auth, catalog, cart, and payments.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "balanced",
+  "created_at": 1794486745896
+}

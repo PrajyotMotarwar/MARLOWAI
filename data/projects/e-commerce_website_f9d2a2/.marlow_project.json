@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_7cddc4f9d2a2",
+  "name": "E-commerce Website",
+  "description": "Build a modern e-commerce website with product catalog, search filter, shopping cart, and checkout modal.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/marlow-ai-demo/ecommerce",
+  "operating_mode": "autonomous",
+  "created_at": 1794322424621
+}

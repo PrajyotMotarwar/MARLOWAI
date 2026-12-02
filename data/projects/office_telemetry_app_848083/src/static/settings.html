@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Telemetry App – Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    
+        <aside>
+            <div class="brand">
+                <div class="brand-icon">OF</div>
+                <h2>Office Telemetry App</h2>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link"><span>📊</span> <span>Dashboard</span></a>
+            <a href="items.html" class="nav-link"><span>📦</span> <span>Catalog Items</span></a>
+            <a href="analytics.html" class="nav-link"><span>📈</span> <span>Analytics</span></a>
+            <a href="settings.html" class="nav-link active"><span>⚙️</span> <span>Settings</span></a>
+            </nav>
+            <div style="margin-top:auto; font-size:11px; color:#64748b; text-align:center;">
+                Multi-Page Web App
+            </div>
+        </aside>
+        
+    <main>
+        <header>
+            <div>
+                <h1>Project Settings</h1>
+                <p style="color:#94a3b8; font-size:13px;">Configure application parameters and metadata</p>
+            </div>
+        </header>
+        <div class="card">
+            <h3>General Configuration</h3>
+            <div style="display:flex; flex-direction:column; gap:12px; max-width:400px; margin-top:14px;">
+                <div><label style="display:block; font-size:12px; margin-bottom:4px;">Project Name</label><input value="Office Telemetry App" style="width:100%;" /></div>
+                <div><label style="display:block; font-size:12px; margin-bottom:4px;">Default Currency</label><input value="USD ($)" style="width:100%;" /></div>
+                <button class="btn" style="width:fit-content; margin-top:8px;" onclick="alert('Settings saved!')">Save Preferences</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

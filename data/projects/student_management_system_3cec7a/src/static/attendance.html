@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System – Attendance Ledger</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">E</div>
+            <div class="brand-text">
+                <h1>Student Management System</h1>
+                <p>University Portal</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link" title="Academic Overview"><span>🎓</span> <span>Dashboard</span></a>
+            <a href="students.html" class="nav-link" title="Student Directory & Enrollment"><span>👥</span> <span>Students</span></a>
+            <a href="courses.html" class="nav-link" title="Course Catalog & Faculty"><span>📚</span> <span>Courses</span></a>
+            <a href="attendance.html" class="nav-link active" title="Daily Attendance Tracker"><span>📅</span> <span>Attendance</span></a>
+            <a href="grades.html" class="nav-link" title="Transcripts & GPA Analytics"><span>📝</span> <span>Grades</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Academic Suite<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: attendance.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Daily Lecture Attendance Tracker</h2>
+                <p>Record biometric and classroom attendances across sessions</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="alert('Attendance ledger saved!')">Submit Roll Call</button>
+            </div>
+        </header>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Action Toggle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>CS-2022-042</td><td><strong>Aarav Sharma</strong></td><td>Computer Science</td><td><span class="badge badge-ds">Present (96%)</span></td><td><button class="btn btn-outline" style="padding:4px 8px;" onclick="this.innerText = this.innerText === 'Mark Absent' ? 'Mark Present' : 'Mark Absent'">Mark Absent</button></td></tr>
+                    <tr><td>DS-2023-018</td><td><strong>Priya Nair</strong></td><td>Data Science</td><td><span class="badge badge-ds">Present (94.5%)</span></td><td><button class="btn btn-outline" style="padding:4px 8px;" onclick="this.innerText = this.innerText === 'Mark Absent' ? 'Mark Present' : 'Mark Absent'">Mark Absent</button></td></tr>
+                    <tr><td>CS-2022-089</td><td><strong>Rohan Deshmukh</strong></td><td>Computer Science</td><td><span class="badge badge-ds">Present (88.0%)</span></td><td><button class="btn btn-outline" style="padding:4px 8px;" onclick="this.innerText = this.innerText === 'Mark Absent' ? 'Mark Present' : 'Mark Absent'">Mark Absent</button></td></tr>
+                    <tr><td>AI-2024-005</td><td><strong>Ananya Roy</strong></td><td>Artificial Intelligence</td><td><span class="badge badge-ds">Present (97.2%)</span></td><td><button class="btn btn-outline" style="padding:4px 8px;" onclick="this.innerText = this.innerText === 'Mark Absent' ? 'Mark Present' : 'Mark Absent'">Mark Absent</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

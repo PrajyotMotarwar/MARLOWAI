@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_8331e8c5b04d",
+  "name": "Inventory Tracker App",
+  "description": "Real-time warehouse stock dashboard with alerts and search.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "autonomous",
+  "created_at": 1794488410432
+}

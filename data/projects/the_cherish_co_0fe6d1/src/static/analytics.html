@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Cherish & Co – Financial Analytics</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style id='cherish-theme'>
+/* The Cherish & Co – Luxury Blush-Pink & Gold Design System */
+:root {
+    --bg-blush: #FAF5F5;
+    --cream: #FFFDFD;
+    --card-bg: #FFFFFF;
+    --rose: #C86D7E;
+    --rose-light: #FBECEE;
+    --rose-dark: #A74E5F;
+    --gold: #C5A059;
+    --gold-light: #FDF6E8;
+    --gold-dark: #A37E36;
+    --charcoal: #2B2627;
+    --muted: #7A7274;
+    --border: #F0E6E7;
+    --green: #2E7D32;
+    --green-bg: #E8F5E9;
+    --red: #C62828;
+    --red-bg: #FFEBEE;
+    --blue: #1565C0;
+    --blue-bg: #E3F2FD;
+    --shadow-sm: 0 2px 6px rgba(43, 38, 39, 0.04);
+    --shadow-md: 0 4px 16px rgba(200, 109, 126, 0.08);
+    --shadow-lg: 0 10px 30px rgba(200, 109, 126, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-blush);
+    color: var(--charcoal);
+    line-height: 1.5;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+aside {
+    width: 260px;
+    background: var(--cream);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(200, 109, 126, 0.25);
+}
+
+.brand-text h1 { font-size: 15px; font-weight: 800; color: var(--charcoal); letter-spacing: -0.2px; }
+.brand-text p { font-size: 10px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+
+nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.nav-link:hover { background: var(--rose-light); color: var(--rose); }
+.nav-link.active {
+    background: var(--rose);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(200, 109, 126, 0.3);
+}
+
+.nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 10px 0;
+}
+
+.page-indicator-badge {
+    background: var(--gold-light);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 32px 40px;
+    overflow-y: auto;
+    max-width: 1400px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-title h2 { font-size: 24px; font-weight: 800; color: var(--charcoal); }
+.header-title p { font-size: 13px; color: var(--muted); }
+
+.badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-light);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+
+/* KPI Cards */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--rose);
+}
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.gold::before { background: var(--gold); }
+.kpi-card.blue::before { background: var(--blue); }
+
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-val { font-size: 26px; font-weight: 800; color: var(--charcoal); margin: 6px 0; font-family: monospace; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.kpi-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+.kpi-badge.surplus { background: var(--green-bg); color: var(--green); }
+.kpi-badge.deficit { background: var(--red-bg); color: var(--red); }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-primary { background: var(--rose); color: #fff; box-shadow: 0 3px 8px rgba(200, 109, 126, 0.25); }
+.btn-primary:hover { background: var(--rose-dark); }
+.btn-gold { background: var(--gold); color: #fff; box-shadow: 0 3px 8px rgba(197, 160, 89, 0.25); }
+.btn-gold:hover { background: var(--gold-dark); }
+.btn-outline { background: #fff; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--rose-light); color: var(--rose); }
+
+/* Tables */
+.card-table {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.table-header h3 { font-size: 16px; font-weight: 800; color: var(--charcoal); }
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.input-control, .select-control {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--charcoal);
+    outline: none;
+}
+.input-control:focus, .select-control:focus { border-color: var(--rose); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--charcoal);
+}
+tr:hover td { background: #FCF8F8; }
+
+.badge-cat {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+}
+.cat-jewellery { background: #FCE4EC; color: #AD1457; }
+.cat-craft { background: #FFF3E0; color: #E65100; }
+.cat-packaging { background: #E8F5E9; color: #2E7D32; }
+.cat-courier { background: #E1F5FE; color: #0277BD; }
+.cat-transport { background: #EDE7F6; color: #512DA8; }
+.cat-salary { background: #FFF8E1; color: #F57F17; }
+.cat-marketing { background: #F3E5F5; color: #7B1FA2; }
+.cat-other { background: #ECEFF1; color: #455A64; }
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(43, 38, 39, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+    background: #fff;
+    width: 520px;
+    max-width: 90vw;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-header h3 { font-size: 18px; font-weight: 800; color: var(--charcoal); }
+.modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--charcoal); }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rose); }
+
+/* Responsive Grid for charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+.chart-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+.chart-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; color: var(--charcoal); }
+
+    </style>
+
+    <style id="marlow-theme">
+/* The Cherish & Co – Luxury Blush-Pink & Gold Design System */
+:root {
+    --bg-blush: #FAF5F5;
+    --cream: #FFFDFD;
+    --card-bg: #FFFFFF;
+    --rose: #C86D7E;
+    --rose-light: #FBECEE;
+    --rose-dark: #A74E5F;
+    --gold: #C5A059;
+    --gold-light: #FDF6E8;
+    --gold-dark: #A37E36;
+    --charcoal: #2B2627;
+    --muted: #7A7274;
+    --border: #F0E6E7;
+    --green: #2E7D32;
+    --green-bg: #E8F5E9;
+    --red: #C62828;
+    --red-bg: #FFEBEE;
+    --blue: #1565C0;
+    --blue-bg: #E3F2FD;
+    --shadow-sm: 0 2px 6px rgba(43, 38, 39, 0.04);
+    --shadow-md: 0 4px 16px rgba(200, 109, 126, 0.08);
+    --shadow-lg: 0 10px 30px rgba(200, 109, 126, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-blush);
+    color: var(--charcoal);
+    line-height: 1.5;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+aside {
+    width: 260px;
+    background: var(--cream);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(200, 109, 126, 0.25);
+}
+
+.brand-text h1 { font-size: 15px; font-weight: 800; color: var(--charcoal); letter-spacing: -0.2px; }
+.brand-text p { font-size: 10px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+
+nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.nav-link:hover { background: var(--rose-light); color: var(--rose); }
+.nav-link.active {
+    background: var(--rose);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(200, 109, 126, 0.3);
+}
+
+.nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 10px 0;
+}
+
+.page-indicator-badge {
+    background: var(--gold-light);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 32px 40px;
+    overflow-y: auto;
+    max-width: 1400px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-title h2 { font-size: 24px; font-weight: 800; color: var(--charcoal); }
+.header-title p { font-size: 13px; color: var(--muted); }
+
+.badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-light);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+
+/* KPI Cards */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--rose);
+}
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.gold::before { background: var(--gold); }
+.kpi-card.blue::before { background: var(--blue); }
+
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-val { font-size: 26px; font-weight: 800; color: var(--charcoal); margin: 6px 0; font-family: monospace; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.kpi-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+.kpi-badge.surplus { background: var(--green-bg); color: var(--green); }
+.kpi-badge.deficit { background: var(--red-bg); color: var(--red); }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-primary { background: var(--rose); color: #fff; box-shadow: 0 3px 8px rgba(200, 109, 126, 0.25); }
+.btn-primary:hover { background: var(--rose-dark); }
+.btn-gold { background: var(--gold); color: #fff; box-shadow: 0 3px 8px rgba(197, 160, 89, 0.25); }
+.btn-gold:hover { background: var(--gold-dark); }
+.btn-outline { background: #fff; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--rose-light); color: var(--rose); }
+
+/* Tables */
+.card-table {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.table-header h3 { font-size: 16px; font-weight: 800; color: var(--charcoal); }
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.input-control, .select-control {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--charcoal);
+    outline: none;
+}
+.input-control:focus, .select-control:focus { border-color: var(--rose); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--charcoal);
+}
+tr:hover td { background: #FCF8F8; }
+
+.badge-cat {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+}
+.cat-jewellery { background: #FCE4EC; color: #AD1457; }
+.cat-craft { background: #FFF3E0; color: #E65100; }
+.cat-packaging { background: #E8F5E9; color: #2E7D32; }
+.cat-courier { background: #E1F5FE; color: #0277BD; }
+.cat-transport { background: #EDE7F6; color: #512DA8; }
+.cat-salary { background: #FFF8E1; color: #F57F17; }
+.cat-marketing { background: #F3E5F5; color: #7B1FA2; }
+.cat-other { background: #ECEFF1; color: #455A64; }
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(43, 38, 39, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+    background: #fff;
+    width: 520px;
+    max-width: 90vw;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-header h3 { font-size: 18px; font-weight: 800; color: var(--charcoal); }
+.modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--charcoal); }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rose); }
+
+/* Responsive Grid for charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+.chart-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+.chart-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; color: var(--charcoal); }
+
+    </style>
+</head>
+<body>
+    
+    <!-- Multi-Page Sidebar -->
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">C</div>
+            <div class="brand-text">
+                <h1>The Cherish & Co</h1>
+                <p>Finance & Analytics</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link" title="Overview"><span>📊</span> <span>Dashboard</span></a>
+            <a href="expenses.html" class="nav-link" title="Expense Management"><span>💸</span> <span>Expenses</span></a>
+            <a href="sales.html" class="nav-link" title="Sales Orders"><span>📈</span> <span>Sales</span></a>
+            <a href="analytics.html" class="nav-link active" title="Financial Charts"><span>📊</span> <span>Analytics</span></a>
+            <a href="vendors.html" class="nav-link" title="Suppliers Directory"><span>🤝</span> <span>Vendors</span></a>
+            <a href="reports.html" class="nav-link" title="P&L & Data Export"><span>📑</span> <span>Reports</span></a>
+            <a href="settings.html" class="nav-link" title="Categories & Setup"><span>⚙️</span> <span>Settings</span></a>
+            <a href="login.html" class="nav-link" title="Access Portal"><span>🔐</span> <span>Sign In</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator-badge">
+            🌐 Multi-Page Platform<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: analytics.html</span>
+        </div>
+    </aside>
+
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Financial Analytics & Performance Trends</h2>
+                <p>Interactive visualizations comparing sales vs expenses, operating margins & vendor spend</p>
+            </div>
+            <div class="badge-verified">
+                ✨ Net Operating Surplus: ₹46,454 (44.15%)
+            </div>
+        </header>
+
+        <!-- KPI Ratios -->
+        <div class="kpi-grid">
+            <div class="kpi-card green">
+                <div class="kpi-label">Operating Margin</div>
+                <div class="kpi-val">44.15%</div>
+                <div class="kpi-sub">High gross boutique margin</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Expense to Sales Ratio</div>
+                <div class="kpi-val">55.85%</div>
+                <div class="kpi-sub">Controlled overheads</div>
+            </div>
+            <div class="kpi-card gold">
+                <div class="kpi-label">Peak MoM Growth</div>
+                <div class="kpi-val">+68.0%</div>
+                <div class="kpi-sub">August Rakhi festive jump</div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="kpi-label">Projected Annual Runrate</div>
+                <div class="kpi-val">₹2,10,432</div>
+                <div class="kpi-sub">Based on 6-month momentum</div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- Monthly Bar Chart -->
+            <div class="chart-card">
+                <h3>Monthly Sales vs Expenses (INR ₹)</h3>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; height:180px; padding:10px 0; border-bottom:1px solid var(--border);">
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:60px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹12,300"></div>
+                            <div style="width:16px; height:43px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹8,600"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700;">Apr</div>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:78px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹15,800"></div>
+                            <div style="width:16px; height:26px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹5,200"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700;">May</div>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:70px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹14,200"></div>
+                            <div style="width:16px; height:36px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹7,250"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700;">Jun</div>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:84px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹16,900"></div>
+                            <div style="width:16px; height:38px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹7,750"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700;">Jul</div>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:140px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹28,400"></div>
+                            <div style="width:16px; height:72px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹14,560"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700; color:var(--rose);">Aug</div>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div style="display:flex; justify-content:center; gap:4px; align-items:flex-end; height:140px;">
+                            <div style="width:16px; height:87px; background:var(--green); border-radius:4px 4px 0 0;" title="Sales: ₹17,616"></div>
+                            <div style="width:16px; height:44px; background:var(--red); border-radius:4px 4px 0 0;" title="Exp: ₹8,850"></div>
+                        </div>
+                        <div style="font-size:11px; margin-top:8px; font-weight:700;">Sep</div>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:center; gap:20px; margin-top:14px; font-size:12px;">
+                    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:var(--green); border-radius:2px;"></span> Sales Revenue</span>
+                    <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; background:var(--red); border-radius:2px;"></span> Total Expenses</span>
+                </div>
+            </div>
+
+            <!-- Expense Breakdown Donut -->
+            <div class="chart-card">
+                <h3>Expense Distribution by Category</h3>
+                <div style="display:flex; align-items:center; justify-content:space-around; height:200px;">
+                    <svg width="150" height="150" viewBox="0 0 42 42" class="donut">
+                        <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#FBECEE" stroke-width="5"></circle>
+                        <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#C86D7E" stroke-width="5" stroke-dasharray="35 65" stroke-dashoffset="25"></circle>
+                        <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#C5A059" stroke-width="5" stroke-dasharray="25 75" stroke-dashoffset="90"></circle>
+                        <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#1565C0" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="65"></circle>
+                    </svg>
+                    <div style="font-size:12px; display:flex; flex-direction:column; gap:8px;">
+                        <div><span style="color:#C86D7E; font-weight:800;">●</span> Jewellery Materials: <strong>35%</strong></div>
+                        <div><span style="color:#C5A059; font-weight:800;">●</span> Packaging Supplies: <strong>25%</strong></div>
+                        <div><span style="color:#1565C0; font-weight:800;">●</span> Courier Dispatches: <strong>22%</strong></div>
+                        <div><span style="color:#2E7D32; font-weight:800;">●</span> Salaries & Transport: <strong>18%</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="shared.js"></script>
+
+    <script id='cherish-store'>
+// The Cherish & Co – Centralized Multi-Page Data Engine
+const STORAGE_KEY = 'cherish_finance_store_v1';
+
+const INITIAL_EXPENSES = [
+    { id: 1, date: "2024-04-05", month: "April", desc: "Gold-plated jewellery hooks & eye pins", vendor: "Surat Gems Co", amount: 1450, category: "Jewellery and Accessories", method: "Google Pay", notes: "Earring findings batch 1", flagged: false },
+    { id: 2, date: "2024-04-12", month: "April", desc: "Eco-kraft courier shipping boxes (Pack of 200)", vendor: "EcoPack Solutions", amount: 1850, category: "Packaging Materials", method: "PhonePe", notes: "Branded unboxing mailers", flagged: false },
+    { id: 3, date: "2024-04-20", month: "April", desc: "SpeedPost & Delhivery dispatch fee", vendor: "Delhivery Surface", amount: 2450, category: "Courier and Delivery", method: "Google Pay", notes: "Orders dispatch #101-140", flagged: false },
+    { id: 4, date: "2024-04-28", month: "April", desc: "Epoxy resin, silicone mixing cups & gold foil leaf", vendor: "CraftZone Supplies", amount: 2850, category: "Art and Craft Supplies", method: "Paytm", notes: "Floral coaster raw material", flagged: false },
+    { id: 5, date: "2024-05-04", month: "May", desc: "Freshwater baroque pearls & agate beads", vendor: "Jaipur Beads Emporium", amount: 3200, category: "Jewellery and Accessories", method: "Google Pay", notes: "Mother's Day pearl collection", flagged: false },
+    { id: 6, date: "2024-05-18", month: "May", desc: "Custom satin ribbons with gold metallic foil print", vendor: "RibbonCraft India", amount: 1250, category: "Packaging Materials", method: "Google Pay", notes: "Luxury bow branding", flagged: false },
+    { id: 7, date: "2024-05-25", month: "May", desc: "Metro & local cargo auto transport", vendor: "City Rickshaw & Cargo", amount: 750, category: "Transportation", method: "Cash", notes: "Raw material pickup from wholesale mandi", flagged: false },
+    { id: 8, date: "2024-06-03", month: "June", desc: "UV curing lamp & extra silicone molds", vendor: "CraftZone Supplies", amount: 1650, category: "Art and Craft Supplies", method: "PhonePe", notes: "Studio tooling upgrade", flagged: false },
+    { id: 9, date: "2024-06-15", month: "June", desc: "Instagram boosted reels & targeted sponsored ads", vendor: "Meta Ads India", amount: 2500, category: "Marketing and Purchases", method: "Credit Card", notes: "Monsoon drop teaser promo", flagged: false },
+    { id: 10, date: "2024-06-28", month: "June", desc: "Delhivery Air Express courier charges", vendor: "Delhivery Air", amount: 3100, category: "Courier and Delivery", method: "Google Pay", notes: "Express pan-India delivery", flagged: false },
+    { id: 11, date: "2024-07-08", month: "July", desc: "18k gold vermeil hoops & cubic zirconia charms", vendor: "Surat Gems Co", amount: 4800, category: "Jewellery and Accessories", method: "Bank Transfer", notes: "Festive launch prep", flagged: false },
+    { id: 12, date: "2024-07-22", month: "July", desc: "Rigid magnetic closure gift boxes (100 pcs)", vendor: "EcoPack Solutions", amount: 2950, category: "Packaging Materials", method: "PhonePe", notes: "Premium gift box tier", flagged: false },
+    { id: 13, date: "2024-08-05", month: "August", desc: "Studio packaging assistant Raksha Bandhan stipend", vendor: "Direct Staff Remittance", amount: 6500, category: "Employee Salary", method: "Bank Transfer", notes: "Part-time packaging help", flagged: false },
+    { id: 14, date: "2024-08-12", month: "August", desc: "Festival collection gold chains & pendant bezels", vendor: "Surat Gems Co", amount: 5600, category: "Jewellery and Accessories", method: "Bank Transfer", notes: "High volume Rakhi stock", flagged: false },
+    { id: 15, date: "2024-08-25", month: "August", desc: "Bluedart festive bulk shipping dispatches", vendor: "Bluedart Express", amount: 4200, category: "Courier and Delivery", method: "Google Pay", notes: "Rakhi express parcels", flagged: false },
+    { id: 16, date: "2024-09-08", month: "September", desc: "Dried pressed daisies, hydrangeas & resin pigments", vendor: "CraftZone Supplies", amount: 2100, category: "Art and Craft Supplies", method: "PhonePe", notes: "Botanical pendant batch", flagged: false },
+    { id: 17, date: "2024-09-18", month: "September", desc: "Butter paper wraps, wax seal stamps & gold stickers", vendor: "RibbonCraft India", amount: 1450, category: "Packaging Materials", method: "Google Pay", notes: "Finishing touches packaging", flagged: false },
+    { id: 18, date: "2024-09-27", month: "September", desc: "Monthly shipping charges", vendor: "Delhivery Surface", amount: 3300, category: "Courier and Delivery", method: "Google Pay", notes: "September end month cycle", flagged: false }
+];
+
+const INITIAL_SALES = [
+    { id: 1, date: "2024-04-30", month: "April", desc: "Handcrafted resin floral earrings & pendants", qty: 38, revenue: 12300, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "April spring sales" },
+    { id: 2, date: "2024-05-31", month: "May", desc: "Mother's Day freshwater pearl collection", qty: 45, revenue: 15800, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Mother's Day special" },
+    { id: 3, date: "2024-06-30", month: "June", desc: "Monsoon drop minimalist gold-fill rings & hoops", qty: 41, revenue: 14200, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Monsoon collection" },
+    { id: 4, date: "2024-07-31", month: "July", desc: "Festive pre-orders & customized name jewellery", qty: 49, revenue: 16900, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Festive catalog pre-booking" },
+    { id: 5, date: "2024-08-31", month: "August", desc: "Rakhi festive mega drop & gift hampers", qty: 86, revenue: 28400, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Highest revenue month" },
+    { id: 6, date: "2024-09-30", month: "September", desc: "Post-festive curated lifestyle & botanical charms", qty: 52, revenue: 17616, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Autumn seasonal orders" }
+];
+
+class CherishStore {
+    constructor() {
+        this.load();
+    }
+
+    load() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            try {
+                const data = JSON.parse(raw);
+                this.expenses = data.expenses || INITIAL_EXPENSES;
+                this.sales = data.sales || INITIAL_SALES;
+                this.customCategories = data.customCategories || [];
+                return;
+            } catch (e) {
+                console.error("Failed to parse store:", e);
+            }
+        }
+        this.expenses = [...INITIAL_EXPENSES];
+        this.sales = [...INITIAL_SALES];
+        this.customCategories = [];
+        this.save();
+    }
+
+    save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            expenses: this.expenses,
+            sales: this.sales,
+            customCategories: this.customCategories
+        }));
+    }
+
+    formatINR(num) {
+        return "₹" + Math.round(num).toLocaleString('en-IN');
+    }
+
+    getKPIs() {
+        const totalSales = this.sales.reduce((acc, s) => acc + Number(s.revenue || 0), 0);
+        const totalExpenses = this.expenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+        const surplus = totalSales - totalExpenses;
+        const margin = totalSales > 0 ? ((surplus / totalSales) * 100).toFixed(2) : "0.00";
+        const totalTx = this.sales.length + this.expenses.length;
+        const avgMonthlySales = Math.round(totalSales / 6);
+        return {
+            totalSales,
+            totalExpenses,
+            surplus,
+            margin: Number(margin),
+            totalTx,
+            avgMonthlySales,
+            bestMonth: "August",
+            peakExpenseMonth: "August"
+        };
+    }
+
+    addExpense(exp) {
+        const nextId = this.expenses.length > 0 ? Math.max(...this.expenses.map(e => e.id)) + 1 : 1;
+        const newExp = { id: nextId, ...exp };
+        this.expenses.unshift(newExp);
+        this.save();
+        return newExp;
+    }
+
+    deleteExpense(id) {
+        this.expenses = this.expenses.filter(e => e.id !== id);
+        this.save();
+    }
+
+    addSale(sale) {
+        const nextId = this.sales.length > 0 ? Math.max(...this.sales.map(s => s.id)) + 1 : 1;
+        const newSale = { id: nextId, ...sale };
+        this.sales.unshift(newSale);
+        this.save();
+        return newSale;
+    }
+
+    deleteSale(id) {
+        this.sales = this.sales.filter(s => s.id !== id);
+        this.save();
+    }
+
+    resetDefaults() {
+        this.expenses = [...INITIAL_EXPENSES];
+        this.sales = [...INITIAL_SALES];
+        this.save();
+    }
+}
+
+window.cherishStore = new CherishStore();
+
+    </script>
+
+    <script id="marlow-store">
+// The Cherish & Co – Centralized Multi-Page Data Engine
+const STORAGE_KEY = 'cherish_finance_store_v1';
+
+const INITIAL_EXPENSES = [
+    { id: 1, date: "2024-04-05", month: "April", desc: "Gold-plated jewellery hooks & eye pins", vendor: "Surat Gems Co", amount: 1450, category: "Jewellery and Accessories", method: "Google Pay", notes: "Earring findings batch 1", flagged: false },
+    { id: 2, date: "2024-04-12", month: "April", desc: "Eco-kraft courier shipping boxes (Pack of 200)", vendor: "EcoPack Solutions", amount: 1850, category: "Packaging Materials", method: "PhonePe", notes: "Branded unboxing mailers", flagged: false },
+    { id: 3, date: "2024-04-20", month: "April", desc: "SpeedPost & Delhivery dispatch fee", vendor: "Delhivery Surface", amount: 2450, category: "Courier and Delivery", method: "Google Pay", notes: "Orders dispatch #101-140", flagged: false },
+    { id: 4, date: "2024-04-28", month: "April", desc: "Epoxy resin, silicone mixing cups & gold foil leaf", vendor: "CraftZone Supplies", amount: 2850, category: "Art and Craft Supplies", method: "Paytm", notes: "Floral coaster raw material", flagged: false },
+    { id: 5, date: "2024-05-04", month: "May", desc: "Freshwater baroque pearls & agate beads", vendor: "Jaipur Beads Emporium", amount: 3200, category: "Jewellery and Accessories", method: "Google Pay", notes: "Mother's Day pearl collection", flagged: false },
+    { id: 6, date: "2024-05-18", month: "May", desc: "Custom satin ribbons with gold metallic foil print", vendor: "RibbonCraft India", amount: 1250, category: "Packaging Materials", method: "Google Pay", notes: "Luxury bow branding", flagged: false },
+    { id: 7, date: "2024-05-25", month: "May", desc: "Metro & local cargo auto transport", vendor: "City Rickshaw & Cargo", amount: 750, category: "Transportation", method: "Cash", notes: "Raw material pickup from wholesale mandi", flagged: false },
+    { id: 8, date: "2024-06-03", month: "June", desc: "UV curing lamp & extra silicone molds", vendor: "CraftZone Supplies", amount: 1650, category: "Art and Craft Supplies", method: "PhonePe", notes: "Studio tooling upgrade", flagged: false },
+    { id: 9, date: "2024-06-15", month: "June", desc: "Instagram boosted reels & targeted sponsored ads", vendor: "Meta Ads India", amount: 2500, category: "Marketing and Purchases", method: "Credit Card", notes: "Monsoon drop teaser promo", flagged: false },
+    { id: 10, date: "2024-06-28", month: "June", desc: "Delhivery Air Express courier charges", vendor: "Delhivery Air", amount: 3100, category: "Courier and Delivery", method: "Google Pay", notes: "Express pan-India delivery", flagged: false },
+    { id: 11, date: "2024-07-08", month: "July", desc: "18k gold vermeil hoops & cubic zirconia charms", vendor: "Surat Gems Co", amount: 4800, category: "Jewellery and Accessories", method: "Bank Transfer", notes: "Festive launch prep", flagged: false },
+    { id: 12, date: "2024-07-22", month: "July", desc: "Rigid magnetic closure gift boxes (100 pcs)", vendor: "EcoPack Solutions", amount: 2950, category: "Packaging Materials", method: "PhonePe", notes: "Premium gift box tier", flagged: false },
+    { id: 13, date: "2024-08-05", month: "August", desc: "Studio packaging assistant Raksha Bandhan stipend", vendor: "Direct Staff Remittance", amount: 6500, category: "Employee Salary", method: "Bank Transfer", notes: "Part-time packaging help", flagged: false },
+    { id: 14, date: "2024-08-12", month: "August", desc: "Festival collection gold chains & pendant bezels", vendor: "Surat Gems Co", amount: 5600, category: "Jewellery and Accessories", method: "Bank Transfer", notes: "High volume Rakhi stock", flagged: false },
+    { id: 15, date: "2024-08-25", month: "August", desc: "Bluedart festive bulk shipping dispatches", vendor: "Bluedart Express", amount: 4200, category: "Courier and Delivery", method: "Google Pay", notes: "Rakhi express parcels", flagged: false },
+    { id: 16, date: "2024-09-08", month: "September", desc: "Dried pressed daisies, hydrangeas & resin pigments", vendor: "CraftZone Supplies", amount: 2100, category: "Art and Craft Supplies", method: "PhonePe", notes: "Botanical pendant batch", flagged: false },
+    { id: 17, date: "2024-09-18", month: "September", desc: "Butter paper wraps, wax seal stamps & gold stickers", vendor: "RibbonCraft India", amount: 1450, category: "Packaging Materials", method: "Google Pay", notes: "Finishing touches packaging", flagged: false },
+    { id: 18, date: "2024-09-27", month: "September", desc: "Monthly shipping charges", vendor: "Delhivery Surface", amount: 3300, category: "Courier and Delivery", method: "Google Pay", notes: "September end month cycle", flagged: false }
+];
+
+const INITIAL_SALES = [
+    { id: 1, date: "2024-04-30", month: "April", desc: "Handcrafted resin floral earrings & pendants", qty: 38, revenue: 12300, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "April spring sales" },
+    { id: 2, date: "2024-05-31", month: "May", desc: "Mother's Day freshwater pearl collection", qty: 45, revenue: 15800, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Mother's Day special" },
+    { id: 3, date: "2024-06-30", month: "June", desc: "Monsoon drop minimalist gold-fill rings & hoops", qty: 41, revenue: 14200, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Monsoon collection" },
+    { id: 4, date: "2024-07-31", month: "July", desc: "Festive pre-orders & customized name jewellery", qty: 49, revenue: 16900, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Festive catalog pre-booking" },
+    { id: 5, date: "2024-08-31", month: "August", desc: "Rakhi festive mega drop & gift hampers", qty: 86, revenue: 28400, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Highest revenue month" },
+    { id: 6, date: "2024-09-30", month: "September", desc: "Post-festive curated lifestyle & botanical charms", qty: 52, revenue: 17616, customer: "Multiple Retail", method: "UPI / Razorpay", notes: "Autumn seasonal orders" }
+];
+
+class CherishStore {
+    constructor() {
+        this.load();
+    }
+
+    load() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            try {
+                const data = JSON.parse(raw);
+                this.expenses = data.expenses || INITIAL_EXPENSES;
+                this.sales = data.sales || INITIAL_SALES;
+                this.customCategories = data.customCategories || [];
+                return;
+            } catch (e) {
+                console.error("Failed to parse store:", e);
+            }
+        }
+        this.expenses = [...INITIAL_EXPENSES];
+        this.sales = [...INITIAL_SALES];
+        this.customCategories = [];
+        this.save();
+    }
+
+    save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            expenses: this.expenses,
+            sales: this.sales,
+            customCategories: this.customCategories
+        }));
+    }
+
+    formatINR(num) {
+        return "₹" + Math.round(num).toLocaleString('en-IN');
+    }
+
+    getKPIs() {
+        const totalSales = this.sales.reduce((acc, s) => acc + Number(s.revenue || 0), 0);
+        const totalExpenses = this.expenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+        const surplus = totalSales - totalExpenses;
+        const margin = totalSales > 0 ? ((surplus / totalSales) * 100).toFixed(2) : "0.00";
+        const totalTx = this.sales.length + this.expenses.length;
+        const avgMonthlySales = Math.round(totalSales / 6);
+        return {
+            totalSales,
+            totalExpenses,
+            surplus,
+            margin: Number(margin),
+            totalTx,
+            avgMonthlySales,
+            bestMonth: "August",
+            peakExpenseMonth: "August"
+        };
+    }
+
+    addExpense(exp) {
+        const nextId = this.expenses.length > 0 ? Math.max(...this.expenses.map(e => e.id)) + 1 : 1;
+        const newExp = { id: nextId, ...exp };
+        this.expenses.unshift(newExp);
+        this.save();
+        return newExp;
+    }
+
+    deleteExpense(id) {
+        this.expenses = this.expenses.filter(e => e.id !== id);
+        this.save();
+    }
+
+    addSale(sale) {
+        const nextId = this.sales.length > 0 ? Math.max(...this.sales.map(s => s.id)) + 1 : 1;
+        const newSale = { id: nextId, ...sale };
+        this.sales.unshift(newSale);
+        this.save();
+        return newSale;
+    }
+
+    deleteSale(id) {
+        this.sales = this.sales.filter(s => s.id !== id);
+        this.save();
+    }
+
+    resetDefaults() {
+        this.expenses = [...INITIAL_EXPENSES];
+        this.sales = [...INITIAL_SALES];
+        this.save();
+    }
+}
+
+window.cherishStore = new CherishStore();
+
+    </script>
+</body>
+</html>

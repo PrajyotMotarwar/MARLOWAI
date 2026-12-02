@@ -1,0 +1,12 @@
+{
+  "project_id": "prj_fcc70bdb9274",
+  "name": "Office Telemetry App",
+  "description": "Verify 18-agent office movement, monitor telemetry & memory library.",
+  "category": "Web Application",
+  "language": "Python",
+  "tech_stack": "FastAPI, React, PostgreSQL",
+  "project_type": "Full-Stack Application",
+  "github_repo": "https://github.com/octocat",
+  "operating_mode": "autonomous",
+  "created_at": 1794469945501
+}

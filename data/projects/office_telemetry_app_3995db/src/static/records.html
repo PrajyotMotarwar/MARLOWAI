@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Telemetry App – Books Management</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">O</div>
+            <div class="brand-text">
+                <h1>Office Telemetry App</h1>
+                <p>Dynamic Suite</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link"><span>📊</span> <span>Dashboard</span></a>
+            <a href="records.html" class="nav-link active"><span>📑</span> <span>Books</span></a>
+            <a href="analytics.html" class="nav-link"><span>📈</span> <span>Analytics</span></a>
+            <a href="settings.html" class="nav-link"><span>⚙️</span> <span>Settings</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Multi-Page Platform<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: records.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Books Ledger &amp; Management</h2>
+                <p>Search, filter, inspect and create new book records</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="alert('Record creation modal ready!')">+ Add New Book</button>
+            </div>
+        </header>
+
+        <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+            <input placeholder="Search records..." style="padding:10px 14px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text); flex:1; min-width:240px;" />
+            <button class="btn btn-outline">Filter Category</button>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Item Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Allocated Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>REC-001</td><td>Priority Alpha Deployment</td><td>Core Operations</td><td><span class="badge badge-active">Active</span></td><td style="font-weight:700;">450.0</td></tr>
+                    <tr><td>REC-002</td><td>System Integration Protocol</td><td>Architecture</td><td><span class="badge badge-active">Completed</span></td><td style="font-weight:700;">320.0</td></tr>
+                    <tr><td>REC-003</td><td>Performance Optimization Pass</td><td>Engineering</td><td><span class="badge badge-pending">Pending</span></td><td style="font-weight:700;">180.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

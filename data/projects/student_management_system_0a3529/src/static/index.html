@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System – Academic Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style id="marlow-theme">
+/* Academic Management Portal Design System */
+:root {
+    --primary: #0284C7;
+    --primary-hover: #0369A1;
+    --primary-light: rgba(2, 132, 199, 0.1);
+    --accent: #10B981;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --emerald: #10B981;
+    --rose: #EF4444;
+    --amber: #F59E0B;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+aside {
+    width: 250px;
+    background: #0F172A;
+    border-right: 1px solid #1E293B;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.brand-logo {
+    width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff;
+}
+.brand-text h1 { font-size: 15px; font-weight: 800; color: #fff; }
+.brand-text p { font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+
+nav { display: flex; flex-direction: column; gap: 6px; }
+.nav-link {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px;
+    color: #94A3B8; text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s;
+}
+.nav-link:hover { background: rgba(2, 132, 199, 0.15); color: #fff; }
+.nav-link.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+
+.nav-divider { height: 1px; background: #1E293B; margin: 16px 0; }
+.page-indicator {
+    margin-top: auto; padding: 10px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25); color: var(--accent); font-size: 11px; text-align: center; font-weight: 600;
+}
+
+main { flex: 1; padding: 32px 40px; overflow-y: auto; max-width: 1400px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+.header-title h2 { font-size: 24px; font-weight: 800; color: var(--text); }
+.header-title p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.kpi-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.kpi-val { font-size: 24px; font-weight: 800; color: var(--text); }
+
+.table-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; border-bottom: 2px solid var(--border); }
+td { padding: 14px 12px; border-bottom: 1px solid var(--border); }
+
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.badge-cs { background: #E0F2FE; color: #0284C7; }
+.badge-ai { background: #EDE9FE; color: #7C3AED; }
+.badge-ds { background: #ECFDF5; color: #059669; }
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 999;
+}
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 480px; max-width: 90vw; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+    </style>
+</head>
+<body>
+    
+    <aside>
+        <div class="brand">
+            <div class="brand-logo">E</div>
+            <div class="brand-text">
+                <h1>Student Management System</h1>
+                <p>University Portal</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link active" title="Academic Overview"><span>🎓</span> <span>Dashboard</span></a>
+            <a href="students.html" class="nav-link" title="Student Directory & Enrollment"><span>👥</span> <span>Students</span></a>
+            <a href="courses.html" class="nav-link" title="Course Catalog & Faculty"><span>📚</span> <span>Courses</span></a>
+            <a href="attendance.html" class="nav-link" title="Daily Attendance Tracker"><span>📅</span> <span>Attendance</span></a>
+            <a href="grades.html" class="nav-link" title="Transcripts & GPA Analytics"><span>📝</span> <span>Grades</span></a>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="page-indicator">
+            🌐 Academic Suite<br/>
+            <span style="font-size:10px; opacity:0.8;">Page: index.html</span>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h2>Dean's Academic Overview &amp; Analytics</h2>
+                <p>Real-time telemetry across enrollment, student performance, and lecture attendance</p>
+            </div>
+            <div>
+                <a href="students.html" class="btn btn-primary">+ Register Student</a>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Students</div>
+                <div class="kpi-val" id="kpiTotalStudents">5</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average Cumulative GPA</div>
+                <div class="kpi-val" style="color:var(--primary);">3.73 / 4.0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Lecture Attendance</div>
+                <div class="kpi-val" style="color:var(--emerald);">93.3%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Accredited Departments</div>
+                <div class="kpi-val">4</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3 style="font-size:16px; margin-bottom:14px;">Recent Academic Honors &amp; Top Scorers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>GPA</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="topStudentsBody"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        function renderDashboard() {
+            const tbody = document.getElementById('topStudentsBody');
+            tbody.innerHTML = window.portal.students.map(s => `
+                <tr>
+                    <td style="font-family:monospace; font-weight:700;">${s.roll}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td><span class="badge badge-cs">${s.dept}</span></td>
+                    <td>Sem ${s.sem}</td>
+                    <td style="font-weight:700; color:var(--primary);">${s.gpa.toFixed(2)}</td>
+                    <td style="color:var(--emerald); font-weight:600;">${s.att}%</td>
+                </tr>
+            `).join('');
+            document.getElementById('kpiTotalStudents').innerText = window.portal.students.length;
+        }
+        renderDashboard();
+    </script>
+
+    <script id="marlow-store">
+// Client-Side Student Directory & Portal Store
+const STORAGE_KEY = "marlow_student_portal_db";
+
+const DEFAULT_STUDENTS = [
+    { id: 1, name: "Aarav Sharma", email: "aarav.s@univ.edu", dept: "Computer Science", sem: 6, roll: "CS-2022-042", gpa: 3.88, att: 96.0 },
+    { id: 2, name: "Priya Nair", email: "priya.n@univ.edu", dept: "Data Science", sem: 4, roll: "DS-2023-018", gpa: 3.92, att: 94.5 },
+    { id: 3, name: "Rohan Deshmukh", email: "rohan.d@univ.edu", dept: "Computer Science", sem: 6, roll: "CS-2022-089", gpa: 3.45, att: 88.0 },
+    { id: 4, name: "Ananya Roy", email: "ananya.r@univ.edu", dept: "Artificial Intelligence", sem: 2, roll: "AI-2024-005", gpa: 3.79, att: 97.2 },
+    { id: 5, name: "Devansh Patel", email: "devansh.p@univ.edu", dept: "Information Tech", sem: 4, roll: "IT-2023-031", gpa: 3.62, att: 91.0 }
+];
+
+class PortalController {
+    constructor() {
+        this.students = JSON.parse(localStorage.getItem(STORAGE_KEY) || JSON.stringify(DEFAULT_STUDENTS));
+    }
+
+    save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.students));
+    }
+
+    addStudent(stu) {
+        const nextId = Math.max(...this.students.map(s => s.id), 0) + 1;
+        this.students.push({ id: nextId, ...stu });
+        this.save();
+    }
+}
+
+window.portal = new PortalController();
+
+    </script>
+</body>
+</html>
