@@ -49,9 +49,10 @@ async function parseErrorDetail(res: Response, fallback: string): Promise<string
   return fallback;
 }
 
-const API_BASE = window.location.origin.includes('5173')
-  ? 'http://127.0.0.1:8000'
-  : window.location.origin;
+const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (window.location.origin.includes('5173')
+    ? 'http://127.0.0.1:8000'
+    : 'https://marlowai.onrender.com');
 
 export const api = {
   async getSnapshot(): Promise<OrganizationSnapshot> {
