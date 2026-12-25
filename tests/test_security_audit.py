@@ -103,10 +103,18 @@ def test_secret_leak_detection_comprehensive(tmp_path: Path):
     assert any("GitHub personal access token" in issue["description"] for issue in scan1["issues"])
 
     # 3. Google API Key pattern
-    toolbox.write_file("secrets2.py", 'GOOGLE_KEY = "AIzaSyD0123456789abcdefghijklmnopqrstuv"\n')
+    # Construct a synthetic test key dynamically to avoid GitHub secret scanning.
+    fake_google_key = "AIza" + "SyD0123456789abcdefghijklmnopqrstuv"
+    toolbox.write_file(
+        "secrets2.py",
+        f'GOOGLE_KEY = "{fake_google_key}"\n'
+    )
     scan2 = toolbox.run_security_scan()
     assert scan2["is_secure"] is False
-    assert any("Google API key pattern" in issue["description"] for issue in scan2["issues"])
+    assert any(
+        "Google API key pattern" in issue["description"]
+        for issue in scan2["issues"]
+    )
 
     # 4. Embedded private key
     toolbox.write_file("cert.pem", "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0\n-----END RSA PRIVATE KEY-----\n")
