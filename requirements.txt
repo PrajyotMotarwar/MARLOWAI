@@ -20,7 +20,7 @@ transformers>=4.44.0
 torch>=2.4.0
 
 # Persistence, Cache & Vector Database
-sqlalchemy>=2.0.30
+sqlalchemy[asyncio]>=2.0.30
 aiosqlite>=0.20.0
 redis>=5.0.0
 qdrant-client>=1.10.0
