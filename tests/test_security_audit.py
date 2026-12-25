@@ -96,19 +96,16 @@ def test_secret_leak_detection_comprehensive(tmp_path: Path):
     assert clean_scan["is_secure"] is True
     assert clean_scan["issues_count"] == 0
 
-    # 2. Hardcoded API token
-    toolbox.write_file("secrets1.py", 'GITHUB_TOKEN = "ghp_1234567890abcdef1234567890abcdef1234"\n')
+    ## 2. Hardcoded API token (split literal to avoid GitHub secret-scanning false positives)
+    gh_token = "ghp_" + "1234567890abcdef1234567890abcdef1234"
+    toolbox.write_file("secrets1.py", f'GITHUB_TOKEN = "{gh_token}"\n')
     scan1 = toolbox.run_security_scan()
     assert scan1["is_secure"] is False
     assert any("GitHub personal access token" in issue["description"] for issue in scan1["issues"])
 
-    # 3. Google API Key pattern
-    # Construct a synthetic test key dynamically to avoid GitHub secret scanning.
-    fake_google_key = "AIza" + "SyD0123456789abcdefghijklmnopqrstuv"
-    toolbox.write_file(
-        "secrets2.py",
-        f'GOOGLE_KEY = "{fake_google_key}"\n'
-    )
+    # 3. Google API Key pattern (split literal to avoid GitHub secret-scanning false positives)
+    google_key = "AIza" + "SyD0123456789abcdefghijklmnopqrstuv"
+    toolbox.write_file("secrets2.py", f'GOOGLE_KEY = "{google_key}"\n')
     scan2 = toolbox.run_security_scan()
     assert scan2["is_secure"] is False
     assert any(
