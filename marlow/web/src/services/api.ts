@@ -53,7 +53,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL ||
   (window.location.origin.includes('5173')
     ? 'http://127.0.0.1:8000'
     : 'https://marlowai.onrender.com');
-
+    
 export const api = {
   async getSnapshot(): Promise<OrganizationSnapshot> {
     const res = await fetch(`${API_BASE}/api/snapshot`);
